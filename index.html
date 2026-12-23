@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muunet 🐮 — Estudio de Ilustración</title>
+  <style>
+    :root {
+      --sky-top: #7ec8e3;
+      --sky-bottom: #dff5ff;
+      --grass-light: #7cc45b;
+      --grass-dark: #4f943c;
+      --barn-red: #c94a38;
+      --barn-red-hover: #b03a2a;
+      --wood: #7c4d2b;
+      --cream: #fffaf0;
+      --cream-card: #ffffff;
+      --text: #3b2a1e;
+      --muted: #6e5847;
+      --sun: #ffd859;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Barra de navegación estilo madera */
+    nav {
+      background: var(--wood);
+      border-bottom: 4px solid #59351b;
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fffaf0;
+      text-decoration: none;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .brand-badge {
+      background: var(--barn-red);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      border: 2px solid #fffaf0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #fffaf0;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: background 0.15s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 250, 240, 0.2);
+    }
+
+    .nav-links a.guide-pill {
+      background: var(--sun);
+      color: var(--text);
+    }
+
+    .nav-links a.guide-pill:hover {
+      background: #ffca28;
+    }
+
+    /* Escena del Hero (Granja) */
+    .farm-hero {
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 75%);
+      position: relative;
+      padding: 56px 24px 0;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .sun {
+      position: absolute;
+      top: 28px;
+      right: 10%;
+      width: 78px;
+      height: 78px;
+      background: var(--sun);
+      border-radius: 50%;
+      box-shadow: 0 0 40px rgba(255, 216, 89, 0.85);
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50px;
+      height: 34px;
+      animation: floatCloud 18s ease-in-out infinite alternate;
+    }
+
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 50%;
+    }
+
+    .cloud.c1 { width: 110px; top: 40px; left: 8%; }
+    .cloud.c1::before { width: 50px; height: 50px; top: -24px; left: 16px; }
+    .cloud.c1::after { width: 38px; height: 38px; top: -16px; right: 16px; }
+
+    .cloud.c2 { width: 95px; top: 95px; right: 20%; animation-delay: -6s; }
+    .cloud.c2::before { width: 42px; height: 42px; top: -20px; left: 14px; }
+    .cloud.c2::after { width: 32px; height: 32px; top: -12px; right: 14px; }
+
+    @keyframes floatCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(28px); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--wood);
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      border: 2px solid #e7d5bc;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      color: #2c1d12;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .hero-content p {
+      font-size: 1.12rem;
+      color: #4b392c;
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--barn-red);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 15px 30px;
+      border-radius: 14px;
+      border: 3px solid #8f2d1f;
+      box-shadow: 0 6px 0 #8f2d1f;
+      transition: transform 0.12s, background 0.12s;
+    }
+
+    .btn-download:hover {
+      background: var(--barn-red-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--wood);
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 15px 24px;
+      border-radius: 14px;
+      border: 3px solid var(--wood);
+      box-shadow: 0 6px 0 var(--wood);
+      transition: transform 0.12s;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: #fff6e0;
+    }
+
+    .meta-info {
+      margin-top: 16px;
+      font-size: 0.88rem;
+      color: #4d3b2d;
+      font-weight: 600;
+    }
+
+    /* Ilustración SVG de colinas y granero */
+    .farm-landscape {
+      display: block;
+      width: 100%;
+      max-height: 210px;
+      margin-top: 10px;
+    }
+
+    /* Sección pradera / contenido */
+    .meadow-band {
+      background: var(--grass-dark);
+      padding: 14px 24px 36px;
+    }
+
+    .smartscreen-note {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--cream);
+      border: 3px solid var(--wood);
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 0.93rem;
+      color: var(--text);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    .smartscreen-note strong {
+      color: var(--barn-red);
+    }
+
+    /* Tarjetas de características */
+    .section {
+      max-width: 1050px;
+      margin: 56px auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: var(--wood);
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 34px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--cream-card);
+      border: 2px solid #e6d5bc;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(92, 61, 35, 0.08);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: var(--wood);
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* Dedicatoria */
+    .note-box {
+      max-width: 760px;
+      margin: 0 auto 64px;
+      background: #fff5d6;
+      border: 3px dashed #d4a348;
+      border-radius: 18px;
+      padding: 28px 30px;
+      text-align: center;
+    }
+
+    .note-box h2 {
+      color: var(--barn-red);
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
+    .note-box p {
+      font-size: 1.05rem;
+      color: #4f3a27;
+    }
+
+    footer {
+      background: var(--wood);
+      color: #f3e6d3;
+      text-align: center;
+      padding: 22px;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--sun);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">🐮</span>
+        <span>Muunet</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="active">🏡 La Granja</a>
+        <a href="guia.html" class="guide-pill">📖 Guía y Atajos</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="farm-hero">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+
+    <div class="hero-content">
+      <span class="hero-tag">🌾 Versión 1.0 • Hecho a mano con cariño</span>
+      <h1>Tu estudio de dibujo en la granja de Muunet 🐮</h1>
+      <p>
+        Un programa de ilustración digital ligero y completo: 60 pinceles, capas con máscara de recorte,
+        simetría, guías de perspectiva y rueda flotante. Solo descarga y empieza a dibujar.
+      </p>
+
+      <div class="cta-row">
+        <!-- REEMPLAZA ENLACE_DE_TU_EXE_AQUI POR EL LINK DE TU MUUNET.EXE -->
+        <a href="ENLACE_DE_TU_EXE_AQUI" class="btn-download">
+          ⬇️ Descargar MuuNet.exe
+        </a>
+        <a href="guia.html" class="btn-secondary">
+          📖 Ver Guía y Shortcuts
+        </a>
+      </div>
+
+      <p class="meta-info">Para Windows 10 / 11 • Un solo archivo portátil (no requiere instalación)</p>
+    </div>
+
+    <!-- Paisaje ilustrado de la granja -->
+    <svg class="farm-landscape" viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Colina trasera -->
+      <path d="M0,160 Q360,60 720,130 T1440,120 L1440,220 L0,220 Z" fill="#7cc45b"/>
+      <!-- Granero rojo pequeño -->
+      <g transform="translate(1060, 48)">
+        <polygon points="0,42 52,0 104,42" fill="#8f2d1f"/>
+        <rect x="8" y="42" width="88" height="62" fill="#c94a38"/>
+        <rect x="34" y="64" width="36" height="40" fill="#7c4d2b"/>
+        <line x1="34" y1="64" x2="70" y2="104" stroke="#fffaf0" stroke-width="2.5"/>
+        <line x1="70" y1="64" x2="34" y2="104" stroke="#fffaf0" stroke-width="2.5"/>
+        <rect x="44" y="48" width="16" height="12" fill="#ffd859"/>
+      </g>
+      <!-- Árboles -->
+      <g transform="translate(210, 62)">
+        <rect x="16" y="44" width="12" height="36" fill="#7c4d2b"/>
+        <circle cx="22" cy="34" r="28" fill="#3f7d2f"/>
+      </g>
+      <g transform="translate(270, 76)">
+        <rect x="14" y="34" width="10" height="30" fill="#7c4d2b"/>
+        <circle cx="19" cy="26" r="22" fill="#4f943c"/>
+      </g>
+      <!-- Colina delantera -->
+      <path d="M0,185 Q420,120 860,175 T1440,155 L1440,220 L0,220 Z" fill="#4f943c"/>
+      <!-- Cerca de madera -->
+      <g fill="#fffaf0" opacity="0.9">
+        <rect x="40" y="168" width="10" height="36" rx="2"/>
+        <rect x="100" y="166" width="10" height="38" rx="2"/>
+        <rect x="160" y="165" width="10" height="39" rx="2"/>
+        <rect x="220" y="166" width="10" height="38" rx="2"/>
+        <rect x="32" y="176" width="206" height="6" rx="2"/>
+        <rect x="32" y="190" width="206" height="6" rx="2"/>
+      </g>
+    </svg>
+  </header>
+
+  <div class="meadow-band">
+    <div class="smartscreen-note">
+      🛡️ <strong>Nota rápida al abrirlo en Windows:</strong> Como Muunet es un programa independiente recién salido de la granja,
+      Windows puede mostrar un aviso azul que dice <em>"Windows protegió su PC"</em>. Solo haz clic en
+      <strong>"Más información"</strong> y luego en <strong>"Ejecutar de todas formas"</strong>.
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">¿Qué hay dentro del granero? 🎨</h2>
+    <p class="section-sub">Todo lo que necesitas para bocetar, entintar y pintar sin complicaciones.</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="card-icon">🖌️</span>
+        <h3>60 Pinceles y Favoritos</h3>
+        <p>Desde lápices de boceto y tinta G-Pen hasta texturas, pixel art y pinceles inspirados en Monet. Marca tus favoritos con ★.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📑</span>
+        <h3>Capas Profesionales</h3>
+        <p>Modos de fusión, grupos de capas, Bloqueo Alfa (α), Heredar Alfa / Clipping Mask (↴) y transformación libre.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🦋</span>
+        <h3>Simetría y Guías con Imán</h3>
+        <p>Simetría de 1, 2 o 3 líneas, regla infinita, círculos concéntricos y guía de perspectiva de 3 clics.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎯</span>
+        <h3>Rueda Flotante (Clic Derecho)</h3>
+        <p>Haz clic derecho en el lienzo para abrir la rueda de colores, tamaño, opacidad y tus pinceles favoritos al instante.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEDICATORIA (Edita este texto con tu mensaje) -->
+  <section class="section">
+    <div class="note-box">
+      <h2>💌 Una nota desde la granja</h2>
+      <p>
+        Goza dibujando en tu pequeña granja llena de amor y vacas🐮✨
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    🐮 <strong>Muunet</strong> — Estudio de Ilustración • ¿Dudas con alguna herramienta?
+    <a href="guia.html">Abre la Guía y Shortcuts aquí →</a>
+  </footer>
+
+</body>
+</html>
